@@ -1,25 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from 'react';
 
-function App() {
+export default function App() {
+  const [count, setCount] = useState(() => {
+    const saved = parseInt(localStorage.getItem('count'), 10);
+    return Number.isNaN(saved) ? 0 : Math.min(Math.max(saved, 0), 15);
+  });
+
+  useEffect(() => {
+    localStorage.setItem('count', count);
+  }, [count]);
+
+  const change = (val) => setCount(p => Math.min(Math.max(p + val, 0), 15));
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Текущее значение: {count}</h1>
+      <button onClick={() => change(-5)} disabled={count === 0}>-5</button>
+      <button onClick={() => change(-1)} disabled={count === 0}>-1</button>
+      <button onClick={() => change(1)} disabled={count === 15}>+1</button>
+      <button onClick={() => change(5)} disabled={count === 15}>+5</button>
     </div>
   );
 }
-
-export default App;
